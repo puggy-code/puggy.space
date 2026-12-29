@@ -2,7 +2,7 @@
 (()=>{const root=document.documentElement;if(!root.classList.contains("in"))return;
 const me=document.currentScript,mode=me.dataset.mode,base=me.dataset.base||"",dive=mode==="dive",N=dive?87:100,DUR=dive?7500:6000;
 const box=document.getElementById("opening"),cv=box.querySelector("canvas"),cx=cv.getContext("2d",{alpha:false}),f=[];let over=false;
-const done=()=>{if(over)return;over=true;if(!dive)try{sessionStorage.seen=1}catch(e){}box.hidden=true;root.classList.remove("in");f.forEach(b=>b&&b.close&&b.close())};
+const done=()=>{if(over)return;over=true;if(!dive)try{sessionStorage.seen=1}catch(e){}root.classList.remove("in");box.classList.add("out");setTimeout(()=>box.hidden=true,1200);f.forEach(b=>b&&b.close&&b.close())};
 const size=()=>{const d=Math.min(devicePixelRatio||1,dive?1.5:2);cv.width=innerWidth*d;cv.height=innerHeight*d};
 box.hidden=false;size();addEventListener("resize",()=>over||size());
 box.addEventListener("click",done);box.addEventListener("wheel",done,{passive:true});addEventListener("keydown",e=>{if(["Escape","Enter"," ","ArrowDown"].includes(e.key))done()});
