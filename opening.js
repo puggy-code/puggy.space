@@ -1,6 +1,6 @@
 // Two openings. "across": slices from one ear to the other. "dive": fly down through the slices into the dark center.
 (()=>{const root=document.documentElement;if(!root.classList.contains("in"))return;
-const me=document.currentScript,mode=me.dataset.mode,base=me.dataset.base||"",dive=mode==="dive",N=dive?87:100,DUR=dive?10000:9000;
+const me=document.currentScript,mode=me.dataset.mode,base=me.dataset.base||"",dive=mode==="dive",N=dive?87:100,DUR=dive?7500:6000;
 const box=document.getElementById("opening"),cv=box.querySelector("canvas"),cx=cv.getContext("2d",{alpha:false}),f=[];let over=false;
 const done=()=>{if(over)return;over=true;if(!dive)try{sessionStorage.seen=1}catch(e){}box.hidden=true;root.classList.remove("in");f.forEach(b=>b&&b.close&&b.close())};
 const size=()=>{const d=Math.min(devicePixelRatio||1,dive?1.5:2);cv.width=innerWidth*d;cv.height=innerHeight*d};
